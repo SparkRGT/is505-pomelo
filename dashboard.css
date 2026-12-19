@@ -68,6 +68,8 @@ article+article,.row+.row { border-top:1px solid #e9efeb }
 .track div { background:var(--accent); height:100%; border-radius:inherit }
 .caption { font-size:12px }
 .caption b { font-weight:600 }
+.rest { color:var(--muted); font-size:12px; margin-top:2px }
+.rest.over { color:#9c4436; font-weight:600 }
 #sesiones { margin-top:20px }
 .filters { margin:20px 0 14px; flex-wrap:wrap }
 .filters input,.filters select { font-size:14px; max-width:100% }
