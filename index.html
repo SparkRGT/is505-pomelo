@@ -30,13 +30,14 @@
   <noscript>Activa JavaScript para ver tus proyectos.</noscript>
   <div id="app" hidden>
     <div class="heading">
-      <div><span class="tag" id="today"></span><h1>Registro de tiempo</h1></div>
+      <div><span class="tag" id="today"></span><h1>Registro de tu tiempo</h1></div>
       <button id="addSession" class="primary">＋ Registrar sesión</button>
     </div>
+    <div id="summary" class="summary" aria-live="polite"></div>
     <div class="grid">
       <section class="activity">
         <div class="line">
-          <h2>Actividad semanal</h2>
+          <h2>Actividad de la semana</h2>
           <div class="line controls">
             <button id="back" aria-label="Semana anterior">‹</button>
             <button id="period" title="Volver a esta semana"></button>

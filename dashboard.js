@@ -78,16 +78,26 @@ function render() {
   el('today').textContent = today.toLocaleDateString('es-EC',{dateStyle:'full'})
   el('addSession').disabled = !data.projects.length
   el('filter').innerHTML = '<option value="">Todos los proyectos</option>'+options(el('filter').value)
+  const budgetMinutes = data.projects.reduce((sum, p) => sum + 60*p.budget, 0)
+  const usedMinutes = total(data.sessions)
+  const remainingMinutes = budgetMinutes-usedMinutes
+  const exceeded = data.projects.filter(p => total(forProject(p.id)) > 60*p.budget).length
+  el('summary').innerHTML = '<div><small>Presupuesto total</small><strong>'+duration(budgetMinutes)+'</strong></div>'+
+    '<div><small>Horas usadas</small><strong>'+duration(usedMinutes)+'</strong></div>'+
+    '<div><small>Horas restantes</small><strong>'+(remainingMinutes<0?'Excedido por '+duration(-remainingMinutes):duration(remainingMinutes))+'</strong></div>'+
+    '<div><small>Proyectos superados</small><strong>'+exceeded+'</strong></div>'
   el('projects').innerHTML = data.projects.map(p => {
     const used = total(forProject(p.id))
-    const budgetMinutes = 60*p.budget
-    const remaining = budgetMinutes-used
-    const percent = Math.round(100*used/budgetMinutes)
+    const projectBudget = 60*p.budget
+    const remaining = projectBudget-used
+    const percent = Math.round(100*used/projectBudget)
     const rest = remaining<0 ? 'Excedido por '+duration(-remaining) : 'Quedan '+duration(remaining)
+    const state = remaining<0 ? 'Superado' : percent>=80 ? 'Cerca del límite' : 'Disponible'
+    const stateClass = remaining<0 ? 'over' : percent>=80 ? 'warn' : 'ok'
     return '<article style="--accent:'+color(p.color)+'"><div class="line"><b class="label">'+escapeHTML(p.name)+'</b>'+actions('project',p)+'</div>'+
       '<div class="track"><div style="width:'+Math.min(100,percent)+'%"></div></div>'+
       '<div class="line caption"><span>'+duration(used)+' de '+Number(p.budget)+' h</span><b class="'+(percent>100?'danger':'')+'">'+percent+' %</b></div>'+
-      '<div class="rest'+(remaining<0?' over':'')+'">'+rest+'</div></article>'
+      '<div class="line rest'+(remaining<0?' over':'')+'"><span>'+rest+'</span><b class="state '+stateClass+'">'+state+'</b></div></article>'
   }).join('') || '<p>Crea tu primer proyecto para poder registrar sesiones.</p>'
   renderWeek()
 }
