@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {example, validate} from './server/domain.mjs'
 
 test('Una sesión válida de un proyecto existente se acepta', () => {
-  assert.equal(validate(example), "fallo definido")
+  assert.equal(validate(example), undefined)
 })
 
 test('Una sesión sin un proyecto existente se rechaza', () => {
